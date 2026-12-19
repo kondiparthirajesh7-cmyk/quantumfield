@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design system: "Quantum Command Centre". Near-black navy canvas, solid dark surfaces, electric cyan
+ * for action and focus, restrained violet for the quantum attacker. Glass only on heroes and overlays.
+ * Colours come from tailwind.config.ts (qs-*) via theme(); see docs/DESIGN.md.
+ */
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: theme("colors.qs.bg");
+  /* Instrument grid + a faint cyan glow at the top: static, no animation, no images. */
+  background-image:
+    radial-gradient(1200px 600px at 70% -10%, rgb(34 211 238 / 0.07), transparent 60%),
+    linear-gradient(rgb(148 163 184 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 184 / 0.035) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  color: theme("colors.qs.ink");
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.theme-root[data-theme="dark"] {
+  @apply text-qs-ink;
+}
+
+h1,
+h2,
+h3 {
+  font-family: theme("fontFamily.display");
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: rgb(34 211 238 / 0.3);
+  color: theme("colors.qs.ink");
+}
+
+:focus-visible {
+  outline: 2px solid theme("colors.qs.primary");
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.on-dark :focus-visible {
+  outline-color: theme("colors.qs.sidebar-active");
+}
+
+@layer components {
+  /* Solid content surface: cards, tables, forms, findings. Never translucent, for legibility. */
+  .surface {
+    background: theme("colors.qs.surface");
+    border: 1px solid theme("colors.qs.line");
+    box-shadow: theme("boxShadow.card");
+  }
+
+  /* Hover/focus for clickable cards: cyan-tinted border, small rise, soft glow. */
+  .surface-interactive {
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease,
+      border-color 200ms ease;
+  }
+  .surface-interactive:hover,
+  .surface-interactive:focus-within {
+    transform: translateY(-2px);
+    border-color: theme("colors.qs.primary / 35%");
+    box-shadow: theme("boxShadow.card-lift");
+  }
+
+  /* Restrained glass: heroes and overlays only. Dark, mostly opaque, hairline highlight. */
+  .glass {
+    background: rgb(10 19 34 / 0.72);
+    border: 1px solid theme("colors.qs.line");
+    box-shadow: theme("boxShadow.glass");
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  /* Small uppercase instrument label. */
+  .hud-label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-qs-muted;
+  }
+}
+
+/* Solid fallback where backdrop-filter is unsupported. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: theme("colors.qs.surface");
+  }
+}
+
+/* ---------------------------------------------------------------- range slider */
+input[type="range"].qs-range {
+  @apply h-2 w-full cursor-pointer appearance-none rounded-full;
+  background: theme("colors.qs.line-strong");
+}
+input[type="range"].qs-range::-webkit-slider-thumb {
+  @apply h-5 w-5 appearance-none rounded-full border-2;
+  border-color: theme("colors.qs.primary");
+  background: theme("colors.qs.bg");
+  box-shadow: theme("boxShadow.btn-primary");
+}
+input[type="range"].qs-range::-moz-range-thumb {
+  @apply h-5 w-5 rounded-full border-2;
+  border-color: theme("colors.qs.primary");
+  background: theme("colors.qs.bg");
+  box-shadow: theme("boxShadow.btn-primary");
+}
+
+/* ---------------------------------------------------------------- motion */
+
+/* Homepage carbon atom: shells spin (transform only), the nucleus breathes.
+   Deliberate product decision: the atom keeps spinning under prefers-reduced-motion (it is a slow,
+   steady rotation with no flashing, parallax or zoom). Everything else on the site still respects
+   the setting. */
+@keyframes atom-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes atom-breathe {
+  50% {
+    transform: scale(1.06);
+  }
+}
+.atom-shell {
+  animation: atom-spin var(--atom-speed, 8s) linear infinite;
+}
+.atom-shell-reverse {
+  animation-direction: reverse;
+}
+.atom-nucleus {
+  animation: atom-breathe 3s ease-in-out infinite;
+}
+
+/* Homepage network: encrypted data streams flow along each connection; layers drift with the pointer. */
+@keyframes qn-flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+.qn-stream {
+  stroke-dasharray: 1.2 4.8;
+  animation: qn-flow 1.4s linear infinite;
+}
+.qn-parallax-far,
+.qn-parallax-mid,
+.qn-parallax-near {
+  transition: transform 300ms ease-out;
+}
+.qn-parallax-far {
+  transform: translate3d(calc(var(--px, 0) * -4px), calc(var(--py, 0) * -4px), 0);
+}
+.qn-parallax-mid {
+  transform: translate3d(calc(var(--px, 0) * 4px), calc(var(--py, 0) * 4px), 0);
+}
+.qn-parallax-near {
+  transform: translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 10px), 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qn-stream {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  .qn-parallax-far,
+  .qn-parallax-mid,
+  .qn-parallax-near {
+    transform: none;
+    transition: none;
+  }
+  .animate-scan,
+  .animate-blink,
+  .animate-ping {
+    animation: none;
+  }
+  .surface-interactive {
+    transition: none;
+  }
+  .surface-interactive:hover,
+  .surface-interactive:focus-within {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- printable readiness report */
+.report-h2 {
+  @apply mb-2 border-b border-zinc-300 pb-1 text-[12pt] font-bold;
+}
+.report-table {
+  @apply w-full border-collapse text-[9pt];
+}
+.report-table th {
+  @apply border-b border-zinc-400 px-1.5 py-1 text-left font-semibold text-zinc-600;
+}
+.report-table td {
+  @apply border-b border-zinc-200 px-1.5 py-1 align-top;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+  html,
+  body,
+  .theme-root[data-theme] {
+    background: #fff !important;
+    background-image: none !important;
+    color: #18181b !important;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

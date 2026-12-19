@@ -1,0 +1,6 @@
+# Runtime dependencies of the FastAPI app, for the Vercel Python function (api/index.py).
+# Mirrors [project.dependencies] in pyproject.toml, minus the local dev server (uvicorn).
+fastapi>=0.110
+pydantic>=2.6
+pycryptodome>=3.20
+python-multipart>=0.0.9

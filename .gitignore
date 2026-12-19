@@ -1,0 +1,23 @@
+# Local environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.deploy-bundle/
+.env*.local
+
+
+# InsForge & AI agent skills
+.insforge
+.agent
+.agents
+.augment
+.claude
+.cline
+.github/copilot*
+.kilocode
+.qoder
+.qwen
+.roo
+.trae
+.windsurf

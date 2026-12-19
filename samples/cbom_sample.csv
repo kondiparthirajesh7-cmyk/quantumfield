@@ -1,0 +1,12 @@
+app_name,algorithm,use_case,data_sensitivity,retention_years,migration_estimate_years,business_criticality,owner_team,migration_status
+Core Banking Ledger,RSA-2048,Key Exchange,Restricted,10,4,Mission-Critical,Core Platform,Not Started
+UPI Payment Gateway,ECDH-P256,Data In Transit,Confidential,7,3,Mission-Critical,Payments,In Review
+Aadhaar eKYC Vault,AES-128,Data At Rest,Restricted,15,2,High,Identity,Not Started
+Internet Banking Portal,ECDSA-P256,Digital Signature,Confidential,5,3,High,Digital Channels,PoC Stage
+Loan Document Archive,RSA-4096,Data At Rest,Confidential,20,5,High,Lending,Not Started
+HR Payroll,AES-256,Data At Rest,Confidential,8,1,Medium,Corporate IT,Migrated
+Code Signing Service,RSA-3072,Digital Signature,Internal,3,2,High,DevSecOps,In Review
+Marketing Website,ECDHE-P256,Data In Transit,Public,0,1,Low,Marketing,Not Started
+Audit Log Integrity,SHA-256,Hashing,Internal,7,1,Medium,Security Ops,Not Started
+Treasury SWIFT Link,ML-KEM-768,Key Exchange,Restricted,10,0,Mission-Critical,Treasury,Migrated
+Legacy ATM Switch,3DES,Data In Transit,Confidential,5,4,High,Payments,Not Started

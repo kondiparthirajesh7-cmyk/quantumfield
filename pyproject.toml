@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantumshield"
+version = "0.1.0"
+description = "QuantumShield India - post-quantum cryptographic readiness backend"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "pydantic>=2.6",
+    "pycryptodome>=3.20",
+    "python-multipart>=0.0.9",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+# Optional accelerated ML-KEM backend (Rust-backed). The bundled pure-Python
+# FIPS 203 implementation is used when it is unavailable or fails self-test.
+fast = ["fips203>=0.4"]
+dev = ["pytest>=8", "httpx>=0.27", "kyber-py>=1.0"]
+
+[tool.setuptools.packages.find]
+include = ["quantumshield*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
